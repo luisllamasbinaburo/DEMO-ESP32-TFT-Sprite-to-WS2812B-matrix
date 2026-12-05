@@ -26,8 +26,8 @@ The idea is explained on the blog: [WS2812B LED matrix with Arduino](https://www
 - **Any wiring**: row or column, progressive or serpentine (zig-zag) panels.
 - **Image scaling**: area average (downscale), bilinear and nearest neighbour (upscale), integer zoom.
 - **On-screen preview** of the LEDs, so you see on the TFT what the matrix shows.
-- **6 examples**, from a gradient to a 3D teapot and a fire effect.
-- **PC simulator** that runs the real examples and records the GIFs of this README.
+- **7 examples**, from a gradient to a 3D teapot, a fire effect and your PC screen streamed over WiFi.
+- **PC simulator** that runs the real examples 01 to 06 and records their GIFs.
 
 ## Contents
 
@@ -155,12 +155,20 @@ void loop()
 | <img src="docs/images/04_Scaling.gif" width="200"> | [04_Scaling](examples/04_Scaling/04_Scaling.ino) | A 3×3 image scaled up to 16×16: bilinear (green bar) vs. nearest neighbour (orange bar). | A: switch method |
 | <img src="docs/images/05_WireframeCube.gif" width="200"> | [05_WireframeCube](examples/05_WireframeCube/05_WireframeCube.ino) | 3D wireframe rendered at 64×64 and averaged down to 16×16. | A: cube / Utah teapot |
 | <img src="docs/images/06_Fire.gif" width="200"> | [06_Fire](examples/06_Fire/06_Fire.ino) | "Doom fire" simulated at 64×64 and averaged down to 16×16. | A: fire on / off<br>B: heat source shape |
+| <img src="docs/images/07_Streaming.gif" width="200"> | [07_Streaming](examples/07_Streaming/07_Streaming.ino) | Your PC screen, a webcam or a video on the matrix, over WiFi. Needs the sender of [ESP32-VideoStreaming](https://github.com/luisllamasbinaburo/ESP32-VideoStreaming) on the PC (image: illustration). | A: LED brightness |
 
 On the M5StickC Plus, button A is the big button under the screen and B is the one on the right side.
 
 ### The fire
 
 Every cell holds a heat value from 0 to 36. On each frame, every cell copies the heat of the cell below it, shifted at random one cell left or right, and loses a random amount between 0 and 2. So heat rises, flickers and cools. The cells of the "heat source" (a line, a block or a ring) stay at maximum heat while the fire is on. A 37-colour palette turns heat into colour: black, red, orange, yellow and white.
+
+### Streaming
+
+`07_Streaming` turns the matrix into a tiny second monitor. On the PC, the sender of [ESP32-VideoStreaming](https://github.com/luisllamasbinaburo/ESP32-VideoStreaming) grabs the screen around the mouse pointer (or a webcam, or a video), and sends it as 128×128 JPEG frames. The ESP32 decodes each one into a sprite, averages it down to 16×16 with `ImageScaling::Average` and copies it to the LEDs, with gamma correction so dark colours do not look washed out.
+
+1. Write your WiFi name and password at the top of `07_Streaming.ino` and upload it. The screen shows the IP address.
+2. On the PC, from a clone of ESP32-VideoStreaming: `dotnet run --project sender/VideoStreaming.Sender -c Release -- --host <IP>`
 
 ## API
 
@@ -214,7 +222,7 @@ If red and green are swapped, change the colour order `GRB` in `FastLED.addLeds<
 
 ## Simulator
 
-`tools/simulator` compiles each example for the PC against small fake versions of `M5Unified.h` and `FastLED.h`, runs it with scripted button presses and records a GIF. That is how the images of this README are made. You need CMake and a C++17 compiler (Visual Studio, GCC or Clang).
+`tools/simulator` compiles each example for the PC against small fake versions of `M5Unified.h` and `FastLED.h`, runs it with scripted button presses and records a GIF. That is how the images of examples 01 to 06 are made (`07_Streaming` needs WiFi and a PC, so its image is an illustration). You need CMake and a C++17 compiler (Visual Studio, GCC or Clang).
 
 ```bash
 cmake -S tools/simulator -B tools/simulator/build
@@ -239,7 +247,7 @@ magick docs/images/06_Fire.gif -layers OptimizeFrame -layers OptimizeTransparenc
 │   ├── ImageScaling.h       Average, Bilinear, NearestNeighbor, IntegerScale
 │   ├── LedPreview.h         draw the LEDs on the screen
 │   └── Rgb565.h             colour conversion
-├── examples/                01_Basic … 06_Fire
+├── examples/                01_Basic … 07_Streaming
 ├── tools/simulator/         PC simulator that generates the GIFs
 └── docs/images/             GIFs and wiring diagram
 ```
