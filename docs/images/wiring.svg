@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <!-- Card background: readable on GitHub light and dark themes -->
+  <rect x="0" y="0" width="720" height="360" rx="14" fill="#f6f8fa"/>
+
+  <!-- M5StickC Plus (portrait, header on top) -->
+  <g>
+    <rect x="60" y="80" width="120" height="230" rx="18" fill="#f06a22"/>
+    <rect x="74" y="100" width="92" height="160" rx="6" fill="#111"/>
+    <rect x="98" y="274" width="44" height="18" rx="7" fill="#c9541a"/>
+    <text x="120" y="185" fill="#9aa4ae" font-size="13" text-anchor="middle">M5StickC</text>
+    <text x="120" y="202" fill="#9aa4ae" font-size="13" text-anchor="middle">Plus</text>
+
+    <!-- Header (only the 3 pins used are labelled) -->
+    <rect x="66" y="62" width="108" height="18" rx="3" fill="#333"/>
+    <g fill="#d4af37">
+      <rect x="72" y="66" width="8" height="10"/>
+      <rect x="85" y="66" width="8" height="10"/>
+      <rect x="98" y="66" width="8" height="10"/>
+      <rect x="111" y="66" width="8" height="10"/>
+      <rect x="124" y="66" width="8" height="10"/>
+      <rect x="137" y="66" width="8" height="10"/>
+      <rect x="150" y="66" width="8" height="10"/>
+      <rect x="163" y="66" width="8" height="10"/>
+    </g>
+    <text x="58" y="40" fill="#24292f" font-size="12" text-anchor="middle" font-weight="600">GND</text>
+    <text x="108" y="52" fill="#24292f" font-size="12" font-weight="600">G26</text>
+  </g>
+
+  <!-- 16x16 WS2812B matrix -->
+  <g>
+    <rect x="430" y="60" width="240" height="240" rx="8" fill="#1b1f24"/>
+    <g fill="#3a3f46">
+      <!-- a few rows of LEDs to suggest the panel -->
+      <circle cx="447" cy="77" r="5"/><circle cx="461" cy="77" r="5"/><circle cx="475" cy="77" r="5"/><circle cx="489" cy="77" r="5"/>
+      <circle cx="503" cy="77" r="5"/><circle cx="517" cy="77" r="5"/><circle cx="531" cy="77" r="5"/><circle cx="545" cy="77" r="5"/>
+      <circle cx="559" cy="77" r="5"/><circle cx="573" cy="77" r="5"/><circle cx="587" cy="77" r="5"/><circle cx="601" cy="77" r="5"/>
+      <circle cx="615" cy="77" r="5"/><circle cx="629" cy="77" r="5"/><circle cx="643" cy="77" r="5"/><circle cx="657" cy="77" r="5"/>
+    </g>
+    <text x="550" y="175" fill="#e6edf3" font-size="18" text-anchor="middle" font-weight="600">16 × 16 WS2812B</text>
+    <text x="550" y="198" fill="#9aa4ae" font-size="13" text-anchor="middle">LED matrix</text>
+    <!-- Input connector -->
+    <rect x="400" y="230" width="30" height="58" rx="3" fill="#333"/>
+    <text x="440" y="244" fill="#e6edf3" font-size="12" font-weight="600">DIN</text>
+    <text x="440" y="263" fill="#e6edf3" font-size="12" font-weight="600">5V</text>
+    <text x="440" y="282" fill="#e6edf3" font-size="12" font-weight="600">GND</text>
+  </g>
+
+  <!-- 5 V power supply -->
+  <g>
+    <rect x="236" y="300" width="130" height="44" rx="6" fill="#57606a"/>
+    <text x="301" y="320" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">5 V supply</text>
+    <text x="301" y="336" fill="#e6edf3" font-size="11" text-anchor="middle">≥ 2 A recommended</text>
+  </g>
+
+  <!-- Wires -->
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Data: G26 -> DIN (green) -->
+    <path d="M102 66 V26 H300 V240 H400" stroke="#2da44e"/>
+    <!-- GND: StickC GND -> matrix GND (black) -->
+    <path d="M76 66 V46 H40 V350 H210 V280 H400" stroke="#24292f"/>
+    <!-- GND: supply -> common GND -->
+    <path d="M236 330 H210" stroke="#24292f"/>
+    <!-- 5V: supply -> matrix 5V (red) -->
+    <path d="M366 316 H384 V259 H400" stroke="#cf222e"/>
+  </g>
+  <circle cx="210" cy="330" r="4" fill="#24292f"/>
+
+  <!-- Legend -->
+  <g font-size="12" fill="#24292f">
+    <line x1="470" y1="326" x2="494" y2="326" stroke="#2da44e" stroke-width="3"/><text x="500" y="330">Data</text>
+    <line x1="545" y1="326" x2="569" y2="326" stroke="#cf222e" stroke-width="3"/><text x="575" y="330">5 V</text>
+    <line x1="612" y1="326" x2="636" y2="326" stroke="#24292f" stroke-width="3"/><text x="642" y="330">GND</text>
+  </g>
+</svg>

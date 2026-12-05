@@ -1,0 +1,8 @@
+build/
+tools/simulator/build/
+.vs/
+__vm/
+*.vcxproj*
+*.sln
+.vscode/
+.pio/
